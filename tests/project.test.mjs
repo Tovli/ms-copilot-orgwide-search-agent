@@ -101,6 +101,29 @@ test('all requested conversation starters and English/Hebrew examples survive co
   assert(agent.instructions.includes('Never claim exhaustive'));
 });
 
+test('compiled discovery rules require search before clarification even without a location', () => {
+  assert.match(agent.instructions, /Never ask the user for a location, site, library, folder, path, URL, link, or upload, even after a miss/);
+  assert.match(agent.instructions, /full or partial filename.*search OneDrive and SharePoint before asking questions/);
+  assert.match(agent.instructions, /materially different fallback before asking for clarification or reporting a miss/);
+  assert.doesNotMatch(agent.instructions, /ask (one|a) focused question if essential/);
+  assert.match(agent.instructions, /ask at most one useful question.*author.*approximate date/);
+});
+
+test('compiled filename instructions preserve English and Hebrew fallback order', () => {
+  const instructions = agent.instructions.replace(/\s+/gu, ' ');
+  assert.match(instructions, /as written first.*without the extension.*underscores and hyphens.*distinctive fragments/);
+  assert.match(instructions, /Marketing_Plan_2025\.xlsx, Marketing_Plan_2025, Marketing Plan 2025, Marketing 2025, then תוכנית שיווק 2025/);
+  assert.match(instructions, /איפה הקובץ.*תוכנית-שיווק 2025, then תוכנית שיווק 2025, then שיווק 2025/);
+});
+
+test('compiled location responses distinguish verified files, alternatives and mentions', () => {
+  assert.match(agent.instructions, /Rank verified exact filenames first/);
+  assert.match(agent.instructions, /mention in another file cannot verify/);
+  assert.match(agent.instructions, /label close matches as alternatives/);
+  assert.match(agent.instructions, /original filename, direct source link and site or folder when returned/);
+  assert.match(agent.instructions, /Never guess a path/);
+});
+
 test('render configuration by values without injecting JSON or unresolved placeholders', () => {
   assert.equal(renderManifest(template, example, '2.3.4').version, '2.3.4');
   assert.throws(() => renderManifest({ title: '${{UNSUPPORTED}}' }, example, pkg.version));
@@ -194,6 +217,7 @@ test('package is deterministic, contains exactly required root files, and preser
     const verified = await verifyBytes(await readFile(first.output));
     assert.deepEqual(verified.files, files);
     assert.deepEqual(verified.agent.capabilities, [{ name: 'OneDriveAndSharePoint' }]);
+    assert.equal(verified.agent.instructions, agent.instructions);
   } finally {
     assert(path.resolve(temp).startsWith(path.resolve(tmpdir()) + path.sep + 'org-search-test-'));
     await rm(temp, { recursive: true, force: true });

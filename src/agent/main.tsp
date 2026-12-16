@@ -3,7 +3,7 @@ import "./prompts/instructions.tsp";
 
 using TypeSpec.M365.Copilot.Agents;
 
-@agent("Org Document Search", "Search OneDrive and SharePoint for documents available to you. Find relevant files using natural language, multilingual terminology, document content, metadata, authors, collaborators, projects, and organizations. Discover documents even when their filenames or language differ from your search terms.")
+@agent("Org Document Search", "Locate files in OneDrive and SharePoint by full or partial filename, title, or description without knowing the folder or site. Find source links and locations when available. Search across languages using document content, metadata, authors, collaborators, projects, and organizations.")
 @instructions(Prompts.INSTRUCTIONS)
 @behaviorOverrides(#{ discourageModelKnowledge: true })
 @conversationStarter(#{ title: "Product requirements", text: "Find product requirements and feature specifications." })

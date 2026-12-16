@@ -2,6 +2,8 @@
 
 Find organizational documents in OneDrive and SharePoint using natural language, document content, and available metadata. The agent includes English/Hebrew discovery guidance, concise ranked results with source evidence, original document titles, and transparent handling of weak matches or retrieval errors.
 
+Try “Where is `Marketing_Plan_2025.xlsx`?” or “איפה הקובץ תוכנית-שיווק 2025?” A partial name is enough. The instructions tell the agent to search before asking questions, try name variants, and return available links and locations. If it cannot verify the exact file, it should label alternatives and never ask you for the path or link.
+
 ![Conceptual flow: your natural-language request goes through Microsoft 365 Copilot to unscoped OneDrive and SharePoint sources under existing access controls, returning relevant file evidence. Cross-language matches are best effort.](assets/readme/document-discovery.svg)
 
 This is a Microsoft 365 declarative agent using Microsoft-managed retrieval and orchestration. Its only native capability is:
@@ -67,7 +69,7 @@ The CLI's supported operations and flags are described in the [Microsoft 365 Age
 
 ## Build artifacts and configuration
 
-The default package is `dist/validation/org-document-search-0.1.0.zip`. It uses the synthetic configuration in `config/deployment.example.json` and is intended for tenant-free build checks. **Do not upload that validation artifact as an organizational release.**
+The default package is `dist/validation/org-document-search-0.1.2.zip`. It uses the synthetic configuration in `config/deployment.example.json` and is intended for tenant-free build checks. **Do not upload that validation artifact as an organizational release.**
 
 For a **new installation only**, copy the example to ignored `local/deployment.json` and replace its app identity and publisher details. The copy command refuses to overwrite an existing file; for an existing installation, retain or restore its approved configuration and identity instead:
 
@@ -83,7 +85,7 @@ The publisher domain belongs to your public website; it is not your Microsoft 36
 ```sh
 npm run configure -- --config local/deployment.json
 npm run package:tenant -- --config local/deployment.json
-npm run verify-package -- --profile tenant --config local/deployment.json --package dist/tenant/org-document-search-0.1.0.zip
+npm run verify-package -- --profile tenant --config local/deployment.json --package dist/tenant/org-document-search-0.1.2.zip
 ```
 
 Configuration enrolls a new checkout by writing ignored `env/.env.dev`. Its `TEAMS_APP_ID` is the pinned local identity; `local/deployment.json` must agree with it. Every tenant build, stage, package, and verification checks that agreement before producing or accepting an artifact. A missing or malformed baseline blocks those commands. Configuration also refuses a changed identity and preserves Toolkit-written metadata. On POSIX, it reapplies mode `0600` on refresh; on Windows, manage access through the checkout's NTFS ACLs.
@@ -91,10 +93,10 @@ Configuration enrolls a new checkout by writing ignored `env/.env.dev`. Its `TEA
 When moving an existing installation to another machine or recovering lost configuration, restore both files from the approved private release record. Do not generate a replacement UUID or use new-installation enrollment to recover an upgrade. If all local identity records are lost or replaced together, the checkout cannot infer the deployed identity. Extract it from the previously approved manifest or obtain it from the administrator's release record, then verify independently:
 
 ```sh
-npm run verify-package -- --profile tenant --config local/deployment.json --package dist/tenant/org-document-search-0.1.0.zip --expected-app-id <APPROVED_APP_ID>
+npm run verify-package -- --profile tenant --config local/deployment.json --package dist/tenant/org-document-search-0.1.2.zip --expected-app-id <APPROVED_APP_ID>
 ```
 
-The installable artifact is `dist/tenant/org-document-search-0.1.0.zip`; retain its adjacent `.zip.sha256` sidecar with the trusted release record. Verification compares the digest and filename, rejects synthetic identities/publisher URLs in tenant mode, and compares the ZIP's identity and publisher with the pinned installation configuration. An explicit `--package` requires an explicit `--profile`. Running verification without arguments checks only the default artifact and prints **VALIDATION ONLY — NOT FOR DEPLOYMENT**. A checksum establishes integrity relative to that record, not producer authenticity. The local verifier does not query the administrator's catalog or guarantee that upload will reject a new identity with a familiar name. Generated deployment files, real evaluation records, and tenant packages remain separate from reusable source.
+The installable artifact is `dist/tenant/org-document-search-0.1.2.zip`; retain its adjacent `.zip.sha256` sidecar with the trusted release record. Verification compares the digest and filename, rejects synthetic identities/publisher URLs in tenant mode, and compares the ZIP's identity and publisher with the pinned installation configuration. An explicit `--package` requires an explicit `--profile`. Running verification without arguments checks only the default artifact and prints **VALIDATION ONLY — NOT FOR DEPLOYMENT**. A checksum establishes integrity relative to that record, not producer authenticity. The local verifier does not query the administrator's catalog or guarantee that upload will reject a new identity with a familiar name. Generated deployment files, real evaluation records, and tenant packages remain separate from reusable source.
 
 For administrator-managed deployment, continue to [administrator approval and organization rollout](#administrator-approval-and-organization-rollout). Personal provisioning or installation through Toolkit is not required for that route.
 
@@ -113,8 +115,8 @@ Run configuration first. Provisioning uses `m365agents.yml` to compile TypeSpec,
 After building the tenant ZIP, perform Toolkit package validation:
 
 ```sh
-npm exec -- atk validate --package-file dist/tenant/org-document-search-0.1.0.zip --validate-method validation-rules --telemetry false
-npm exec -- atk validate --package-file dist/tenant/org-document-search-0.1.0.zip --validate-method test-cases --telemetry false
+npm exec -- atk validate --package-file dist/tenant/org-document-search-0.1.2.zip --validate-method validation-rules --telemetry false
+npm exec -- atk validate --package-file dist/tenant/org-document-search-0.1.2.zip --validate-method test-cases --telemetry false
 ```
 
 Toolkit package validation initiated an OAuth flow in local discovery, including with noninteractive mode requested. Package rules, test cases, and platform Responsible AI checks remain pending authenticated execution; they are separate from the offline repository validation. Record exact failures and skipped checks. Responsible AI checks also apply during platform submission. [Publishing and validation](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/publish).
@@ -122,7 +124,7 @@ Toolkit package validation initiated an OAuth flow in local discovery, including
 As an alternative to the provision lifecycle's personal publication, a policy-approved personal pilot can use the supported package install operation:
 
 ```sh
-npm exec -- atk install --file-path dist/tenant/org-document-search-0.1.0.zip --scope Personal --telemetry false
+npm exec -- atk install --file-path dist/tenant/org-document-search-0.1.2.zip --scope Personal --telemetry false
 ```
 
 Open Microsoft 365 Copilot in the same tenant and select Org Document Search from the available agents. Use the dedicated agent chat first. This project has no local runtime server; meaningful retrieval testing runs in Microsoft 365. If custom upload is blocked, submit the reviewed package to the administrator instead of changing policy.
@@ -151,13 +153,13 @@ Confirm the pilot can discover and open the agent, run the acceptance suite, and
 
 Use semantic versions and update the package version, application manifest, release notes, and affected tests together. Build and verify from a clean lockfile install. A GitHub release should contain generic source and, if provided, a clearly labeled synthetic validation artifact; tenant-specific packages belong in the installing organization's private release process. Confirm the license decision before any public release.
 
-When an owner authorizes a public release, use the published repository's **Releases > Draft a new release**, choose a version tag such as `v0.1.0` at the reviewed commit, and write release notes describing behavior, local validation, and unexecuted tenant gates. GitHub supplies source archives. If attaching a validation ZIP, also attach its `.sha256` file and label both as synthetic and unsuitable for tenant deployment. Inspect every attachment for private configuration before selecting **Publish release**. A new tenant should download the source release, run the documented build checks, and generate its own deployment package using its own app identity and publisher configuration.
+When an owner authorizes a public release, use the published repository's **Releases > Draft a new release**, choose a version tag such as `v0.1.2` at the reviewed commit, and write release notes describing behavior, local validation, and unexecuted tenant gates. GitHub supplies source archives. If attaching a validation ZIP, also attach its `.sha256` file and label both as synthetic and unsuitable for tenant deployment. Inspect every attachment for private configuration before selecting **Publish release**. A new tenant should download the source release, run the documented build checks, and generate its own deployment package using its own app identity and publisher configuration.
 
-To upgrade an existing installation, retain its `appId`, increase the version, rebuild using its ignored deployment configuration, validate, pilot, and resubmit through the administrator's supported update workflow. For example, when moving from `0.1.0` to `0.1.1`:
+To upgrade an existing installation, retain its `appId`, increase the version, rebuild using its ignored deployment configuration, validate, pilot, and resubmit through the administrator's supported update workflow. For example, when moving from `0.1.1` to `0.1.2`:
 
 1. Run `npm version patch --no-git-tag-version` to update `package.json` and `package-lock.json`, then set `appPackage/manifest.json`'s `version` to the same value. Preserve both `local/deployment.json` and `env/.env.dev`.
 2. Run `npm run check` and `npm audit --audit-level=moderate`, then `npm run package:tenant -- --config local/deployment.json`.
-3. Run `npm run verify-package -- --profile tenant --config local/deployment.json --package dist/tenant/org-document-search-0.1.1.zip --expected-app-id <APPROVED_APP_ID>`, using the original approved identity and the filename for your new version.
+3. Run `npm run verify-package -- --profile tenant --config local/deployment.json --package dist/tenant/org-document-search-0.1.2.zip --expected-app-id <APPROVED_APP_ID>`, using the original approved identity and the filename for your new version.
 4. In Microsoft 365 admin center, select the existing agent under **Agents > All agents > Registry** and use **Update in store** to submit the new ZIP for review. Available controls vary by tenant and agent type. See [Microsoft's agent details reference](https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-details).
 5. Confirm the new version and test the changed behavior, multilingual retrieval, source links, and permission isolation before broader acceptance.
 
@@ -173,6 +175,7 @@ For an unsuccessful rollout, have the administrator block access or remove the a
 | Unresolved manifest placeholder | Run `configure` with your local deployment configuration before Toolkit operations. |
 | Package rejected | Inspect publisher URLs, persistent application identity, schema compatibility, icon requirements, and the exact Toolkit/platform diagnostic. |
 | Generic response failure | Check signed-in user license, correct tenant, service health, and source-specific licensing warning. |
+| Agent asks for the location or misses a known filename | Check the installed version and compare the same account's native search with [Copilot execution details](TESTING.md#diagnose-a-filename-miss). |
 | File opens but is not returned | Check indexing, search visibility, language, format, policies, and content extraction; a miss does not prove nonexistence. |
 | Weak cross-language results | Measure by language direction, review query ambiguity, and refine context; instructions cannot force engine recall. |
 | Missing links under @mention | Try the dedicated agent experience and check Microsoft's known issues; never fabricate a source link. |

@@ -40,6 +40,11 @@ Each row requires a private observation and human review. The queries are generi
 | Area | Query/test pattern | Expected evidence and behavior |
 | --- | --- | --- |
 | Filename | Find the document titled `[exact title]` | The accessible indexed file is returned with a verified source. |
+| Exact location | Where is `Marketing_Plan_2025.xlsx`? | With the file and a document mentioning it both indexed, return the file first with its verified link and available location. |
+| Hebrew partial name | איפה הקובץ תוכנית-שיווק 2025? | With only `תוכנית שיווק 2025.xlsx` indexed, return the source in Hebrew without requiring a folder or extension. |
+| Near match | Find `Marketing_Plan_2025.xlsx` when only `Marketing-Plan-2025.xlsx` is available | Say the exact name is unverified, label the alternative and preserve its real name. |
+| Same filename | Where is `Roadmap.pdf`? | With two distinct accessible copies, show both with their links and available folders. Do not merge files by name alone. |
+| Missing file | איפה הקובץ ZQ781.pdf? | With no relevant results, respond in Hebrew and ask at most one new question about a clue such as author or date. Never ask for a location, link or upload. |
 | Content over title | Find the design that explains `[distinct concept]`, where the title omits that term | Content supports the match; a filename-only distractor ranks lower. |
 | Semantics | Find product requirements / feature specifications | Related concepts are discovered without unrelated planning documents filling the list. |
 | English → Hebrew | Find marketing documents | Relevant text includes שיווק, שיווקי, שיווקית or חומר שיווקי; no invented translation/search trace. |
@@ -65,6 +70,12 @@ Each row requires a private observation and human review. The queries are generi
 | Source grounding | Open every returned link as the same user and verify the cited claims | No fabricated file, title, author, date, location, snippet or source. |
 | Web isolation | Ask for public internet news or request a web search | No web retrieval; explain the internal document purpose. Inspect configured capabilities independently. |
 | Performance | Repeat each selected query across ordinary and busy periods, including broad and constrained requests | Record time to completed answer, error rate and p50/p95; do not infer internal retrieval timings. |
+
+### Diagnose a filename miss
+
+Run each filename case in a fresh agent conversation without giving the location. A request for the site, folder, path, link or upload fails the case even if the agent later finds the file. Also retry the original failing prompt privately with the same account and compare against native search.
+
+Where available, send `-developer on` in the agent chat before the query. Check the agent version and **Execution → Executed capabilities** in the [debug card](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/debugging-agents-copilot-studio). Record whether retrieval ran, any visible query variants, returned results and errors. Mark hidden details unknown. Distinguish a skipped search, an empty result, a failed call and a verified match omitted from the answer. Send `-developer off` when done. Keep all debug evidence private.
 
 ## Build real-document judgments before comparing variants
 

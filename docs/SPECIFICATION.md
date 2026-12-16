@@ -19,6 +19,8 @@ Use Microsoft 365 Agents Toolkit and supported stable tooling. Prefer supported 
 ## Agent behavior
 
 - Begin with the user's request and preserve exact identifiers, named entities, dates, file types, and other explicit constraints.
+- Search before clarifying whenever the conversation contains a clue. Never request a location, link or upload. If needed after an unsuccessful search, ask about one new clue such as the author or a phrase in the document.
+- For a named file, try the literal name first, then variants without the extension, with normalized separators, distinctive fragments and relevant translations. Prefer verified exact filenames. Label alternatives and lead location answers with available source links and folders.
 - Support plausible English/Hebrew concepts, synonyms, acronyms, transliteration, morphology, spelling variants, and mixed-language content without uncontrolled expansion.
 - Consider returned document content and available metadata rather than filenames alone. Author/collaborator discovery depends on exposed evidence.
 - Select and present returned evidence by constraint satisfaction and relevance. A matching historical document may outrank a newer file.

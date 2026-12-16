@@ -2,6 +2,12 @@
 
 The project follows semantic versioning. This file records source changes; it is not evidence of deployment or tenant acceptance.
 
+## 0.1.2 — Unreleased
+
+- Treat a filename, fragment or topic as enough to start searching. Never ask the user to provide the location, link or file.
+- Try the supplied name first, then name variants and English or Hebrew equivalents. Prioritize verified filenames, label alternatives and surface available links and folders.
+- Add compiled instruction checks and bilingual pilot cases. Actual retrieval and response quality still require tenant testing.
+
 ## 0.1.0 — Unreleased
 
 - Add Org Document Search with native, unscoped OneDrive and SharePoint retrieval.
