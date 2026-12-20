@@ -15,9 +15,11 @@ Pin the following overrides in `package.json`, with the resolved dependency grap
 | Scope | Forced dependency |
 | --- | --- |
 | `@microsoft/m365agentstoolkit-cli` | `@azure/msal-node` 7.2.0 |
-| Dependency graph | `glob` 14.0.3 |
-| Dependency graph | `minimatch` 11.0.4 |
-| `@scalar/json-magic` 0.13.5 | `undici` 7.30.1 |
+| Dependency graph | `glob` 14.0.9 |
+| Dependency graph | `minimatch` 11.0.19 |
+| `@microsoft/teamsfx-core` | `tar` 8.1.10 |
+
+TypeSpec 1.19 supports `tar` 8 directly. TeamsFx still requests `tar` 7, so only its dependency needs the override. The updated Scalar packages resolve `undici` 8 without an override.
 
 These are security workarounds for build/development tooling. None of these packages is included in the Microsoft 365 agent ZIP. The dependency graph's undici requirement also contributes to the documented minimum Node version.
 
