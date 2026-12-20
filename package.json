@@ -26,19 +26,19 @@
     "@microsoft/m365agentstoolkit-cli": {
       "@azure/msal-node": "7.2.0"
     },
-    "glob": "14.0.3",
-    "minimatch": "11.0.4",
-    "@scalar/json-magic@0.13.5": {
-      "undici": "7.30.1"
+    "glob": "14.0.9",
+    "minimatch": "11.0.19",
+    "@microsoft/teamsfx-core": {
+      "tar": "8.1.10"
     }
   },
   "devDependencies": {
     "@microsoft/m365agentstoolkit-cli": "1.1.19",
     "@microsoft/typespec-m365-copilot": "1.0.0",
-    "@typespec/compiler": "1.17.0",
-    "@typespec/http": "1.17.0",
-    "@typespec/openapi": "1.17.0",
-    "@typespec/openapi3": "1.17.0",
+    "@typespec/compiler": "1.19.0",
+    "@typespec/http": "1.19.0",
+    "@typespec/openapi": "1.19.0",
+    "@typespec/openapi3": "1.19.0",
     "ajv": "8.20.0",
     "ajv-draft-04": "1.0.0",
     "ajv-formats": "3.0.1",
